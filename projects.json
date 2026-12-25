@@ -54,7 +54,15 @@
   ],
   "final": "A storefront for a made-to-order range of printed objects, with orders, quotes and stock all managed from one admin.",
   "from": "2026-08-31",
-  "to": "2026-12-07"
+  "to": "2026-12-07",
+  "mission": "Make ordering a custom 3D print in Kigali as simple as ordering from any online shop: one price, one date, paid by MoMo.",
+  "shots": [
+   {
+    "src": "shots/safehouse-home.jpg",
+    "alt": "The Safehouse homepage: a dark hero with a 3D printed figure and the line Nothing here sits in stock.",
+    "cap": "safehouse.rw today. The hero is a concept render. Product pictures are renders until real photos replace them."
+   }
+  ]
  },
  {
   "name": "BackToIt",
@@ -119,7 +127,20 @@
   ],
   "final": "A daily digest of verified Rwanda opportunities, each with a checklist and a tailored draft, and nothing sent without your say.",
   "from": "2026-12-07",
-  "to": "2026-12-13"
+  "to": "2026-12-13",
+  "mission": "Help people in Rwanda find real internships and scholarships, and spot the fake ones, with the evidence shown for every claim.",
+  "shots": [
+   {
+    "src": "shots/backtoit-listings.jpg",
+    "alt": "BackToIt review page listing opportunities with type, state, score and security findings such as prompt injection and off-domain apply links.",
+    "cap": "Review page on demo data. Each listing shows its state, score and any warnings, for example an apply link on another domain."
+   },
+   {
+    "src": "shots/backtoit-dashboard.jpg",
+    "alt": "BackToIt CV dashboard with a data freshness panel and a CV upload step.",
+    "cap": "CV dashboard. The CV is read on the computer only. Nothing is uploaded or sent to an AI model."
+   }
+  ]
  },
  {
   "name": "Jarvis",
@@ -188,7 +209,8 @@
   ],
   "final": "A voice assistant that starts in seconds on an 8 GB laptop, installs in one step and answers from your own files.",
   "from": "2026-10-24",
-  "to": "2026-11-06"
+  "to": "2026-11-06",
+  "mission": "A voice assistant for developers that answers from their own notes and code, and still works when the cloud does not."
  },
  {
   "name": "Authentic Commerce",
@@ -241,7 +263,20 @@
   ],
   "final": "A storefront that takes real payments, with live inventory for the shop owner.",
   "from": "2026-10-26",
-  "to": "2026-10-31"
+  "to": "2026-10-31",
+  "mission": "A premium storefront where the shop owner sees stock change the moment a customer orders.",
+  "shots": [
+   {
+    "src": "shots/authentic-admin.jpg",
+    "alt": "Authentic admin stock control with unit counts, inventory value, low stock alerts and a product table.",
+    "cap": "Admin stock control on demo data. Every storefront purchase updates these numbers."
+   },
+   {
+    "src": "shots/authentic-catalog.jpg",
+    "alt": "Authentic storefront catalogue with product cards showing stock badges and prices.",
+    "cap": "Storefront on demo products. Payments are not connected yet."
+   }
+  ]
  },
  {
   "name": "Catalog Agent",
@@ -286,7 +321,8 @@
   ],
   "final": "Photo in, finished shop listing out, with no cloud service involved.",
   "from": "2026-10-24",
-  "to": "2026-10-25"
+  "to": "2026-10-25",
+  "mission": "Turn a product photo into a finished shop listing on the shop's own computer, with no cloud service."
  },
  {
   "name": "TradingBots",
@@ -371,7 +407,8 @@
   ],
   "final": "One platform where local shops sell online and at the till from the same live stock.",
   "from": "2026-10-25",
-  "to": "2026-10-31"
+  "to": "2026-10-31",
+  "mission": "Let local shops sell online and at the till from the same live stock."
  },
  {
   "name": "P.O.A",
@@ -432,7 +469,8 @@
   ],
   "final": "A planning assistant that reviews your week and works by voice through Jarvis.",
   "from": "2026-10-31",
-  "to": "2026-11-09"
+  "to": "2026-11-09",
+  "mission": "Turn loose thoughts into goals, tasks and reviews, with nothing saved until you accept it."
  },
  {
   "name": "CloudNine Feelz",
