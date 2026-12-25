@@ -259,7 +259,7 @@ PROJECTS.forEach((p,pi)=>{
    '<span class="bar" role="progressbar" aria-label="'+p.name+' progress" aria-valuemin="0" aria-valuemax="100"><i></i></span></summary>'+
    '<div class="detail"><p>'+p.what+'</p>'+
    (p.mission?'<p class="mission"><span class="lab">Why it exists</span><br>'+p.mission+'</p>':'')+
-   (p.shots?'<div class="shots">'+p.shots.map(s=>'<figure><img src="'+s.src+'" alt="'+s.alt+'" width="1100" height="740" loading="lazy"><figcaption>'+s.cap+'</figcaption></figure>').join("")+'</div>':'')+
+   (p.shots?'<div class="shots">'+p.shots.map(s=>'<figure><a href="'+s.src+'" target="_blank" rel="noopener"><img src="'+s.src+'" alt="'+s.alt+'" width="1100" height="740" loading="lazy"></a><figcaption>'+s.cap+'</figcaption></figure>').join("")+'</div>':'')+
    '<div class="stats">'+
    '<div class="stat"><span class="lab">Built over</span><strong>'+p.built+'</strong><span class="lab" style="text-transform:none;letter-spacing:0">'+p.span+'</span></div>'+
    (p.brief?'<div class="stat"><span class="lab">Details</span><strong>On request</strong></div></div>':
