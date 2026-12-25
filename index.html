@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyusa Nerlin Michel portfolio</title>
+<title>Cyusa Nerlin Michel | Software Engineer, Kigali</title>
+<meta name="description" content="Software engineering student and founder in Kigali, Rwanda. A one-page CV with a live tracker showing how far each project is from its final version.">
+<meta name="theme-color" content="#f2f1ed">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cyusa Nerlin Michel">
+<meta property="og:description" content="Software engineering student and founder in Kigali, Rwanda. A one-page CV with a live tracker showing how far each project is from its final version.">
+<meta property="og:url" content="https://portofoliotasks.vercel.app/">
+<meta property="og:image" content="https://portofoliotasks.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://portofoliotasks.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A one-page CV and live project tracker for a software engineering student in Kigali. Nine projects, open and private, each with a milestone checklist that sets its progress percentage, build time, commit count, what is still missing and what the final version will be. Also called a developer portfolio or live resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +58,7 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
     <li><a href="https://linkedin.com/in/nerlin">linkedin.com/in/nerlin</a></li>
     <li><a href="https://github.com/lowkeydawg-cee">github.com/lowkeydawg-cee</a></li>
     <li><a href="https://www.safehouse.rw">safehouse.rw</a></li>
+    <li><a href="mailto:justnerlin01@gmail.com">justnerlin01@gmail.com</a></li>
   </ul>
   <p class="summary">I build small products from idea to a working release: a live online store for my 3D printing studio, an internship finder, a voice assistant and a few private tools. Below, every project shows how far it is from its final version.</p>
 </header>
@@ -58,9 +71,9 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
 </style>
 <section aria-label="Totals">
   <div class="tiles">
-    <div class="tile"><b id="t-proj">9</b><span class="lab">Projects</span></div>
-    <div class="tile"><b id="t-commits">343</b><span class="lab">Commits</span></div>
-    <div class="tile"><b id="t-avg" aria-live="polite">0%</b><span class="lab">Average done</span></div>
+    <div class="tile"><b id="t-proj">–</b><span class="lab">Projects</span></div>
+    <div class="tile"><b id="t-commits">–</b><span class="lab">Commits</span></div>
+    <div class="tile"><b id="t-avg">–</b><span class="lab">Average done</span></div>
   </div>
 </section>
 
@@ -87,10 +100,13 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
 .stat span{display:block}
 .stat strong{font-weight:500;font-size:.95rem;overflow-wrap:anywhere}
 .ms{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
-.ms label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:.95rem}
-.ms input{margin:5px 0 0;accent-color:var(--ink);width:16px;height:16px;flex:none}
-.ms .done span{color:var(--mute)}
-.ms .next span{font-weight:500}
+.ms li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:.95rem}
+.bx{flex:none;width:15px;height:15px;margin-top:5px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:11px;line-height:1}
+.ms .done .bx{background:var(--ink);color:var(--bg)}
+.ms .done .bx::after{content:"\2713"}
+.ms .done .tx{color:var(--mute)}
+.ms .next .tx{font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nextnote{font:400 .72rem var(--mono);color:var(--mute);margin-left:6px}
 .final{border-left:2px solid var(--accent);padding-left:12px}
 .repo{font:400 .8rem var(--mono)}
@@ -104,7 +120,7 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
     <button class="chip" type="button" data-f="private" aria-pressed="false">Private</button>
   </div>
   <div id="projects"></div>
-  <p class="note">Progress is the share of milestones ticked. Tick a box to see the percentage move. In this preview the ticks reset on reload; on the live site they come from one data file.</p>
+  <p class="note">Progress is the share of milestones done, read from projects.json in the repository. Tap a project to see its milestones.</p>
 </section>
 
 <style>
@@ -155,11 +171,12 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
 </section>
 
 <p class="note" style="margin-top:-8px">Commit counts and dates come from GitHub. Milestones come from each project's README and roadmap. Last updated 25 December 2026.</p>
+<noscript><p class="note">Turn on JavaScript to see the project tracker. Contact: justnerlin01@gmail.com</p></noscript>
 </main>
 
 <script>
 /* Project data lives in projects.json. A milestone is [text, done]. Percent = done / total. */
-fetch("projects.json").then(r=>r.json()).then(PROJECTS=>{
+fetch("projects.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(PROJECTS=>{
 
 const root=document.getElementById("projects");
 const pctOf=p=>Math.round(100*p.ms.filter(m=>m[1]).length/p.ms.length);
@@ -170,7 +187,7 @@ function paint(p,el){
   el.querySelector(".bar").setAttribute("aria-valuenow",v);
   el.querySelectorAll(".ms li").forEach((li,i)=>{
     li.className=p.ms[i][1]?"done":(i===nxt?"next":"");
-    li.querySelector("input").checked=!!p.ms[i][1];
+    li.querySelector(".sr").textContent=p.ms[i][1]?"Done: ":"To do: ";
     li.querySelector(".nextnote").textContent=i===nxt?"next":"";
   });
   const avg=Math.round(PROJECTS.reduce((a,q)=>a+pctOf(q),0)/PROJECTS.length);
@@ -178,7 +195,7 @@ function paint(p,el){
 }
 PROJECTS.forEach((p,pi)=>{
   const d=document.createElement("details");
-  d.className="proj"; d.dataset.kind=p.kind; if(pi===0)d.open=true;
+  d.className="proj"; d.dataset.kind=p.kind;
   const tag=p.kind==="private"?'<span class="tag priv">Private</span>':'<span class="tag">Open</span>';
   const repo=p.brief?'':p.repo?'<p class="repo"><a href="https://github.com/lowkeydawg-cee/'+p.repo+'">github.com/lowkeydawg-cee/'+p.repo+'</a></p>':'<p class="repo">Source code is private.</p>';
   d.innerHTML=
@@ -193,11 +210,10 @@ PROJECTS.forEach((p,pi)=>{
    '<div class="stat"><span class="lab">Proof</span><strong>'+p.proof+'</strong></div>'+
    '<div class="stat"><span class="lab">Stack</span><strong style="font-size:.85rem">'+p.stack+'</strong></div></div>'+
    '<div><span class="lab">Milestones</span><ul class="ms">'+
-   p.ms.map((m,i)=>'<li><label><input type="checkbox" id="m-'+pi+'-'+i+'"><span>'+m[0]+'</span><span class="nextnote"></span></label></li>').join("")+
+   p.ms.map((m,i)=>'<li><span class="bx" aria-hidden="true"></span><span class="tx"><span class="sr"></span>'+m[0]+'<span class="nextnote"></span></span></li>').join("")+
    '</ul></div>')+
    '<p class="final"><span class="lab">Final version</span><br>'+p.final+'</p>'+repo+'</div>';
   root.appendChild(d);
-  d.querySelectorAll(".ms input").forEach((cb,i)=>cb.addEventListener("change",()=>{p.ms[i][1]=cb.checked?1:0;paint(p,d);}));
   paint(p,d);
 });
 document.getElementById("t-proj").textContent=PROJECTS.length;
@@ -208,7 +224,7 @@ document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
   document.querySelectorAll(".proj").forEach(el=>{el.hidden=!(f==="all"||el.dataset.kind===f);});
 }));
 addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
-});
+}).catch(()=>{document.getElementById("projects").textContent="The project list could not be loaded. Please refresh the page.";});
 </script>
 </body>
 </html>
