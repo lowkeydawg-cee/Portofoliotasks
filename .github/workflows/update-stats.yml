@@ -1,0 +1,27 @@
+name: Update project stats
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh commits and dates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+          PRIVATE_REPOS: ${{ secrets.PRIVATE_REPOS }}
+        run: node scripts/update-stats.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "lowkeydawg-cee"
+          git config user.email "157925535+lowkeydawg-cee@users.noreply.github.com"
+          git add projects.json index.html
+          git diff --cached --quiet || (git commit -m "Update project stats" && git push)

@@ -253,9 +253,10 @@ PROJECTS.forEach((p,pi)=>{
 /* build timeline */
 (function(){
   const day=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
-  const T0=day("2026-08-27"), T1=day("2026-12-17"), R=T1-T0;
+  const T0=Math.min(...PROJECTS.map(p=>day(p.from)))-4, T1=Math.max(...PROJECTS.map(p=>day(p.to)))+3, R=T1-T0;
   const pos=s=>100*(day(s)-T0)/R;
-  const mon=[["Sep","2026-09-01"],["Oct","2026-10-01"],["Nov","2026-11-01"],["Dec","2026-12-01"]];
+  const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], mon=[];
+  for(let t=new Date(T0*864e5),y=t.getUTCFullYear(),m=t.getUTCMonth()+1;;m++){const dt=new Date(Date.UTC(y,m,1));if(dt/864e5>T1)break;mon.push([MN[dt.getUTCMonth()]+(dt.getUTCMonth()===0?" "+dt.getUTCFullYear():""),dt.toISOString().slice(0,10)]);}
   document.getElementById("tl-ax").innerHTML=mon.map(m=>"<span style=\"left:"+pos(m[1])+"%\">"+m[0]+"</span>").join("");
   document.getElementById("tl-grid").innerHTML=mon.map(m=>"<i style=\"left:"+pos(m[1])+"%\"></i>").join("");
   const order=PROJECTS.map((p,i)=>i).sort((a,b)=>day(PROJECTS[a].from)-day(PROJECTS[b].from));

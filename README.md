@@ -27,3 +27,9 @@ Open http://localhost:8000 (the page loads `projects.json`, so opening the file 
 ## Deploy
 
 Static site, no build step. Import this repo in Vercel with the framework set to Other.
+
+## Keeping it current
+
+- Commits, dates and build time update by themselves every night (`.github/workflows/update-stats.yml`). You can also run it by hand from the Actions tab.
+- Milestones are yours to edit in `projects.json`. Change a `0` to `1` and the percentage, bar and timeline follow.
+- To include the two private projects, add repository secrets `PORTFOLIO_TOKEN` (a read-only token for those repos) and `PRIVATE_REPOS`, for example `{"TradingBots":"lowkeydawg-cee/tradingbots","CloudNine Feelz":"lowkeydawg-cee/Project102"}`.
