@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyusa Nerlin Michel portfolio</title>
+<meta name="claude:search" content="A one-page CV and live project tracker for a software engineering student in Kigali. Nine projects, open and private, each with a milestone checklist that sets its progress percentage, build time, commit count, what is still missing and what the final version will be. Also called a developer portfolio or live resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: single narrow column, CV on top, tracker rows that open into a milestone checklist */
+  --bg:#f2f1ed; --card:#faf9f6; --ink:#141414; --mute:#625f58; --line:#d9d7d0; --accent:#a4a29b;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Jost",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1a1a19;--ink:#edece8;--mute:#a09d95;--line:#2d2d2b;--accent:#a4a29b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1a1a19;--ink:#edece8;--mute:#a09d95;--line:#2d2d2b;--accent:#a4a29b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:40px 16px 56px;display:flex;flex-direction:column;gap:40px}
+.head h1{font:600 clamp(2.1rem,8vw,3.1rem)/1.05 var(--display);margin:0 0 6px;letter-spacing:.01em;text-wrap:balance}
+.role{margin:0;color:var(--mute);font-size:1.05rem}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font:400 .8rem var(--mono)}
+.links a{text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.links a:hover{border-bottom-color:var(--ink)}
+.summary{margin:20px 0 0;max-width:62ch}
+h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lab{font:400 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+</style>
+<main class="wrap">
+<header class="head">
+  <h1>Cyusa Nerlin Michel</h1>
+  <p class="role">Software engineering student and founder, Kigali, Rwanda</p>
+  <ul class="links">
+    <li><a href="https://linkedin.com/in/nerlin">linkedin.com/in/nerlin</a></li>
+    <li><a href="https://github.com/lowkeydawg-cee">github.com/lowkeydawg-cee</a></li>
+    <li><a href="https://www.safehouse.rw">safehouse.rw</a></li>
+  </ul>
+  <p class="summary">I build small products from idea to a working release: a live online store for my 3D printing studio, an internship finder, a voice assistant and a few private tools. Below, every project shows how far it is from its final version.</p>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.tile b{display:block;font:500 1.6rem/1.1 var(--mono);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.tile b{font-size:1.3rem}.tile{padding:10px}}
+</style>
+<section aria-label="Totals">
+  <div class="tiles">
+    <div class="tile"><b id="t-proj">9</b><span class="lab">Projects</span></div>
+    <div class="tile"><b id="t-commits">343</b><span class="lab">Commits</span></div>
+    <div class="tile"><b id="t-avg" aria-live="polite">0%</b><span class="lab">Average done</span></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.chip{font:400 .78rem var(--mono);background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:0}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{background:var(--card);border:1px solid var(--line);margin:0 0 10px}
+.proj summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.proj summary::-webkit-details-marker{display:none}
+.proj .name{font:600 1.25rem/1.2 var(--display)}
+.proj .pct{font:500 .95rem var(--mono);font-variant-numeric:tabular-nums}
+.proj .state{grid-column:1/-1;font:400 .75rem var(--mono);color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{border:1px solid var(--accent);padding:0 6px;font:400 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tag.priv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{grid-column:1/-1;height:6px;background:var(--line);margin-top:8px;position:relative;display:block}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .35s ease}
+.proj[open] summary{border-bottom:1px solid var(--line)}
+.proj summary:hover .name{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.detail{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.detail p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--line);padding:8px 10px;min-width:0}
+.stat span{display:block}
+.stat strong{font-weight:500;font-size:.95rem;overflow-wrap:anywhere}
+.ms{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.ms label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:.95rem}
+.ms input{margin:5px 0 0;accent-color:var(--ink);width:16px;height:16px;flex:none}
+.ms .done span{color:var(--mute)}
+.ms .next span{font-weight:500}
+.nextnote{font:400 .72rem var(--mono);color:var(--mute);margin-left:6px}
+.final{border-left:2px solid var(--accent);padding-left:12px}
+.repo{font:400 .8rem var(--mono)}
+.note{font:400 .78rem/1.5 var(--mono);color:var(--mute);margin:6px 0 0}
+</style>
+<section>
+  <h2>Project tracker</h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="open" aria-pressed="false">Open</button>
+    <button class="chip" type="button" data-f="private" aria-pressed="false">Private</button>
+  </div>
+  <div id="projects"></div>
+  <p class="note">Progress is the share of milestones ticked. Tick a box to see the percentage move. In this preview the ticks reset on reload; on the live site they come from one data file.</p>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:0 0 16px}
+.job h3{margin:0;font-weight:500;font-size:1.02rem}
+.job .when{font:400 .78rem var(--mono);color:var(--mute);white-space:nowrap}
+.job p,.job ul{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:.95rem}
+.job ul{padding-left:18px}
+.skills{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 20px;margin:0}
+.skills div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:.95rem}
+.skills dt{font:400 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.skills dd{margin:0}
+@media (max-width:420px){.skills div{grid-template-columns:1fr;gap:0}}
+</style>
+<section>
+  <h2>Experience</h2>
+  <div class="job">
+    <h3>Founder, The Safehouse (Domus Tuta)</h3><span class="when">Kigali, present</span>
+    <ul>
+      <li>Run a 3D printing studio with a Bambu Lab A1 printer, selling made-to-order printed objects.</li>
+      <li>Built and launched the online store at safehouse.rw, with MTN Mobile Money and WhatsApp ordering.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <h3>Communications aspirant, Vanguard Economics</h3><span class="when">2026</span>
+    <p>Communications programme.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="job">
+    <h3>B.Sc. Software Engineering, African Leadership University</h3><span class="when">Kigali</span>
+    <p>Coursework in Python, Linux and shell scripting, Git, and database-backed applications.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Bash, SQL</dd></div>
+    <div><dt>Web</dt><dd>React, Next.js, Vite, Tailwind CSS, Node.js, FastAPI</dd></div>
+    <div><dt>Data</dt><dd>Supabase (PostgreSQL), SQLite, Pydantic</dd></div>
+    <div><dt>Tools</dt><dd>Git and GitHub, GitHub Actions, Vercel, Docker, Linux (Ubuntu), pytest</dd></div>
+    <div><dt>AI</dt><dd>LLM APIs, local models with Ollama, MCP tools</dd></div>
+    <div><dt>Spoken</dt><dd>Kinyarwanda, English</dd></div>
+  </dl>
+</section>
+
+<p class="note" style="margin-top:-8px">Commit counts and dates come from GitHub. Milestones come from each project's README and roadmap. Last updated 25 December 2026.</p>
+</main>
+
+<script>
+/* Project data lives in projects.json. A milestone is [text, done]. Percent = done / total. */
+fetch("projects.json").then(r=>r.json()).then(PROJECTS=>{
+
+const root=document.getElementById("projects");
+const pctOf=p=>Math.round(100*p.ms.filter(m=>m[1]).length/p.ms.length);
+function paint(p,el){
+  const v=pctOf(p), nxt=p.ms.findIndex(m=>!m[1]);
+  el.querySelector(".pct").textContent=v+"%";
+  el.querySelector(".bar i").style.width=v+"%";
+  el.querySelector(".bar").setAttribute("aria-valuenow",v);
+  el.querySelectorAll(".ms li").forEach((li,i)=>{
+    li.className=p.ms[i][1]?"done":(i===nxt?"next":"");
+    li.querySelector("input").checked=!!p.ms[i][1];
+    li.querySelector(".nextnote").textContent=i===nxt?"next":"";
+  });
+  const avg=Math.round(PROJECTS.reduce((a,q)=>a+pctOf(q),0)/PROJECTS.length);
+  document.getElementById("t-avg").textContent=avg+"%";
+}
+PROJECTS.forEach((p,pi)=>{
+  const d=document.createElement("details");
+  d.className="proj"; d.dataset.kind=p.kind; if(pi===0)d.open=true;
+  const tag=p.kind==="private"?'<span class="tag priv">Private</span>':'<span class="tag">Open</span>';
+  const repo=p.brief?'':p.repo?'<p class="repo"><a href="https://github.com/lowkeydawg-cee/'+p.repo+'">github.com/lowkeydawg-cee/'+p.repo+'</a></p>':'<p class="repo">Source code is private.</p>';
+  d.innerHTML=
+   '<summary><span class="name">'+p.name+'</span><span class="pct"></span>'+
+   '<span class="state">'+tag+p.state+'</span>'+
+   '<span class="bar" role="progressbar" aria-label="'+p.name+' progress" aria-valuemin="0" aria-valuemax="100"><i></i></span></summary>'+
+   '<div class="detail"><p>'+p.what+'</p>'+
+   '<div class="stats">'+
+   '<div class="stat"><span class="lab">Built over</span><strong>'+p.built+'</strong><span class="lab" style="text-transform:none;letter-spacing:0">'+p.span+'</span></div>'+
+   (p.brief?'<div class="stat"><span class="lab">Details</span><strong>On request</strong></div></div>':
+   '<div class="stat"><span class="lab">Commits</span><strong>'+p.commits+'</strong></div>'+
+   '<div class="stat"><span class="lab">Proof</span><strong>'+p.proof+'</strong></div>'+
+   '<div class="stat"><span class="lab">Stack</span><strong style="font-size:.85rem">'+p.stack+'</strong></div></div>'+
+   '<div><span class="lab">Milestones</span><ul class="ms">'+
+   p.ms.map((m,i)=>'<li><label><input type="checkbox" id="m-'+pi+'-'+i+'"><span>'+m[0]+'</span><span class="nextnote"></span></label></li>').join("")+
+   '</ul></div>')+
+   '<p class="final"><span class="lab">Final version</span><br>'+p.final+'</p>'+repo+'</div>';
+  root.appendChild(d);
+  d.querySelectorAll(".ms input").forEach((cb,i)=>cb.addEventListener("change",()=>{p.ms[i][1]=cb.checked?1:0;paint(p,d);}));
+  paint(p,d);
+});
+document.getElementById("t-proj").textContent=PROJECTS.length;
+document.getElementById("t-commits").textContent=PROJECTS.reduce((a,p)=>a+p.commits,0);
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c?"true":"false"));
+  const f=c.dataset.f;
+  document.querySelectorAll(".proj").forEach(el=>{el.hidden=!(f==="all"||el.dataset.kind===f);});
+}));
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+});
+</script>
+</body>
+</html>

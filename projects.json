@@ -1,0 +1,483 @@
+[
+ {
+  "name": "The Safehouse",
+  "kind": "open",
+  "state": "Live",
+  "repo": "Project101",
+  "what": "Online store for a 3D printing studio in Kigali. Catalogue, cart, order tracking, custom quotes with a 3D preview, and an admin dashboard.",
+  "built": "14 weeks",
+  "span": "31 Aug to 7 Dec 2026",
+  "commits": 63,
+  "proof": "Live at safehouse.rw",
+  "stack": "React 19, TypeScript, Vite, Tailwind, Supabase, Vercel, Python",
+  "ms": [
+   [
+    "Storefront live on safehouse.rw",
+    1
+   ],
+   [
+    "Supabase catalogue and admin dashboard",
+    1
+   ],
+   [
+    "Cart, checkout and order tracking",
+    1
+   ],
+   [
+    "Custom quotes with 3D model preview",
+    1
+   ],
+   [
+    "Order emails and WhatsApp handoff",
+    1
+   ],
+   [
+    "Scroll-driven print hero",
+    1
+   ],
+   [
+    "Python factory that generates the product models",
+    1
+   ],
+   [
+    "Launch the new owned product line in the shop",
+    0
+   ],
+   [
+    "Automated tests and CI",
+    0
+   ],
+   [
+    "Finish the parked motion polish",
+    0
+   ]
+  ],
+  "final": "A storefront for a made-to-order range of printed objects, with orders, quotes and stock all managed from one admin."
+ },
+ {
+  "name": "BackToIt",
+  "kind": "open",
+  "state": "In progress",
+  "repo": "Internship_basics",
+  "what": "Finds Rwanda-related internships and scholarships from official sources, keeps evidence for every claim, flags scams, and leaves each decision to you.",
+  "built": "1 week",
+  "span": "7 to 13 Dec 2026",
+  "commits": 62,
+  "proof": "360+ tests, CI on every push",
+  "stack": "Python, SQLite, GitHub Actions",
+  "ms": [
+   [
+    "Discovery from RSS, HTML, Greenhouse and Lever",
+    1
+   ],
+   [
+    "Scam and security policy",
+    1
+   ],
+   [
+    "Rwanda relevance and eligibility checks",
+    1
+   ],
+   [
+    "Cross-check between official sources",
+    1
+   ],
+   [
+    "Explainable score and checklist",
+    1
+   ],
+   [
+    "Review page and application tracker",
+    1
+   ],
+   [
+    "Read-only Gmail reply reader",
+    1
+   ],
+   [
+    "Tests and CI",
+    1
+   ],
+   [
+    "Model-based extraction",
+    0
+   ],
+   [
+    "Application drafting",
+    0
+   ],
+   [
+    "Daily digest",
+    0
+   ],
+   [
+    "Scheduled runs",
+    0
+   ]
+  ],
+  "final": "A daily digest of verified Rwanda opportunities, each with a checklist and a tailored draft, and nothing sent without your say."
+ },
+ {
+  "name": "Jarvis",
+  "kind": "open",
+  "state": "In progress",
+  "repo": "Jarvis-assistant",
+  "what": "Voice assistant for developers. It speaks while still thinking, answers from your own notes, uses tools through MCP, and sets reminders.",
+  "built": "2 weeks",
+  "span": "24 Oct to 6 Nov 2026",
+  "commits": 55,
+  "proof": "Demo video in the repo",
+  "stack": "Python, Ollama, Groq API, Web Speech API",
+  "ms": [
+   [
+    "Hybrid brain: cloud first, local fallback",
+    1
+   ],
+   [
+    "Browser app with streaming voice",
+    1
+   ],
+   [
+    "Second brain from your notes and code",
+    1
+   ],
+   [
+    "MCP agent and safe actions",
+    1
+   ],
+   [
+    "Reminders and memory",
+    1
+   ],
+   [
+    "Live knowledge: weather, facts, headlines",
+    1
+   ],
+   [
+    "Health check with fixes",
+    1
+   ],
+   [
+    "Phone access",
+    1
+   ],
+   [
+    "Push-to-talk hotkey",
+    0
+   ],
+   [
+    "Model warm-up at startup",
+    0
+   ],
+   [
+    "One-click installer",
+    0
+   ],
+   [
+    "Echo cancellation",
+    0
+   ],
+   [
+    "Reliable wake word",
+    0
+   ]
+  ],
+  "final": "A voice assistant that starts in seconds on an 8 GB laptop, installs in one step and answers from your own files."
+ },
+ {
+  "name": "Authentic Commerce",
+  "kind": "open",
+  "state": "In progress",
+  "repo": "Authentic-commerce",
+  "what": "Premium storefront with an interactive 3D product viewer and a live stock dashboard. Stock drops the moment an order is placed.",
+  "built": "6 days",
+  "span": "26 to 31 Oct 2026",
+  "commits": 13,
+  "proof": "11 build milestones shipped",
+  "stack": "Next.js 15, React 19, Tailwind, Framer Motion, Supabase",
+  "ms": [
+   [
+    "Storefront and catalogue",
+    1
+   ],
+   [
+    "Interactive 3D product viewer",
+    1
+   ],
+   [
+    "Bag, cart and checkout flow",
+    1
+   ],
+   [
+    "Mobile and performance pass",
+    1
+   ],
+   [
+    "Live stock admin dashboard",
+    1
+   ],
+   [
+    "Final polish and remaining pages",
+    1
+   ],
+   [
+    "Replace the demo checkout with real payments",
+    0
+   ],
+   [
+    "Connect the production database",
+    0
+   ],
+   [
+    "Automated tests",
+    0
+   ]
+  ],
+  "final": "A storefront that takes real payments, with live inventory for the shop owner."
+ },
+ {
+  "name": "Catalog Agent",
+  "kind": "open",
+  "state": "Working",
+  "repo": "catalog-agent",
+  "what": "Local agent for a 3D printing shop. Drop in a product photo and it returns a validated listing, social captions and tags, saved to a database.",
+  "built": "1 day",
+  "span": "24 Oct 2026",
+  "commits": 1,
+  "proof": "Tests and CI badge",
+  "stack": "Python, Ollama vision model, Pydantic, SQLite, pytest",
+  "ms": [
+   [
+    "Watches a folder for new photos",
+    1
+   ],
+   [
+    "Vision model reads the image",
+    1
+   ],
+   [
+    "Strict schema with retry on bad output",
+    1
+   ],
+   [
+    "SQLite storage and file renaming",
+    1
+   ],
+   [
+    "Failed files parked with a reason",
+    1
+   ],
+   [
+    "Tests and CI",
+    1
+   ],
+   [
+    "Publish listings straight to the Safehouse shop",
+    0
+   ]
+  ],
+  "final": "Photo in, finished shop listing out, with no cloud service involved."
+ },
+ {
+  "name": "TradingBots",
+  "kind": "open",
+  "state": "Research",
+  "repo": null,
+  "what": "Research tooling that runs in simulation only. Details on request.",
+  "built": "7 weeks",
+  "span": "23 Oct to 14 Dec 2026",
+  "commits": 102,
+  "ms": [
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Open",
+    0
+   ],
+   [
+    "Open",
+    0
+   ]
+  ],
+  "final": "A research tool that is tested before it is trusted.",
+  "brief": true
+ },
+ {
+  "name": "Stock",
+  "kind": "open",
+  "state": "Early",
+  "repo": "-Stock-Tracker",
+  "what": "Online storefront plus live inventory and till for local shops. One deployment serves many shops.",
+  "built": "6 days",
+  "span": "25 to 31 Oct 2026",
+  "commits": 4,
+  "proof": "27 database checks, in-browser demo",
+  "stack": "PostgreSQL, Supabase, Next.js, PGlite",
+  "ms": [
+   [
+    "Multi-shop database schema",
+    1
+   ],
+   [
+    "In-browser playground and smoke tests",
+    1
+   ],
+   [
+    "Checkout, till sale and reservation functions",
+    0
+   ],
+   [
+    "User interface flows",
+    0
+   ],
+   [
+    "MVP roadmap",
+    0
+   ]
+  ],
+  "final": "One platform where local shops sell online and at the till from the same live stock."
+ },
+ {
+  "name": "P.O.A",
+  "kind": "open",
+  "state": "Working",
+  "repo": "Personal-Operating-Assistant-",
+  "what": "Personal planning assistant. Capture a thought, talk it through, and turn it into goals, tasks and reviews. Nothing is saved until you accept it.",
+  "built": "9 days",
+  "span": "31 Oct to 9 Nov 2026",
+  "commits": 8,
+  "proof": "Tests with stand-in servers",
+  "stack": "Node.js, Groq, Claude and Ollama, PWA",
+  "ms": [
+   [
+    "Capture and talk",
+    1
+   ],
+   [
+    "Goals, projects, tasks and habits",
+    1
+   ],
+   [
+    "Suggestions before saving",
+    1
+   ],
+   [
+    "Needs-attention flags",
+    1
+   ],
+   [
+    "Morning, evening, weekly and monthly reviews",
+    1
+   ],
+   [
+    "Three-brain routing with fallback",
+    1
+   ],
+   [
+    "Reminders and phone notifications",
+    1
+   ],
+   [
+    "Export and backup",
+    1
+   ],
+   [
+    "Calendar sync",
+    0
+   ],
+   [
+    "Patterns over time",
+    0
+   ],
+   [
+    "Merge with Jarvis for voice",
+    0
+   ]
+  ],
+  "final": "A planning assistant that reviews your week and works by voice through Jarvis."
+ },
+ {
+  "name": "CloudNine Feelz",
+  "kind": "private",
+  "state": "Private build",
+  "repo": null,
+  "what": "A private app for personal use. Details on request.",
+  "built": "6 weeks",
+  "span": "23 Oct to 4 Dec 2026",
+  "commits": 35,
+  "ms": [
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Done",
+    1
+   ],
+   [
+    "Open",
+    0
+   ],
+   [
+    "Open",
+    0
+   ]
+  ],
+  "final": "A private app that works the way I want it to.",
+  "brief": true
+ }
+]
