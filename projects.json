@@ -52,7 +52,9 @@
     0
    ]
   ],
-  "final": "A storefront for a made-to-order range of printed objects, with orders, quotes and stock all managed from one admin."
+  "final": "A storefront for a made-to-order range of printed objects, with orders, quotes and stock all managed from one admin.",
+  "from": "2026-08-31",
+  "to": "2026-12-07"
  },
  {
   "name": "BackToIt",
@@ -115,7 +117,9 @@
     0
    ]
   ],
-  "final": "A daily digest of verified Rwanda opportunities, each with a checklist and a tailored draft, and nothing sent without your say."
+  "final": "A daily digest of verified Rwanda opportunities, each with a checklist and a tailored draft, and nothing sent without your say.",
+  "from": "2026-12-07",
+  "to": "2026-12-13"
  },
  {
   "name": "Jarvis",
@@ -182,7 +186,9 @@
     0
    ]
   ],
-  "final": "A voice assistant that starts in seconds on an 8 GB laptop, installs in one step and answers from your own files."
+  "final": "A voice assistant that starts in seconds on an 8 GB laptop, installs in one step and answers from your own files.",
+  "from": "2026-10-24",
+  "to": "2026-11-06"
  },
  {
   "name": "Authentic Commerce",
@@ -233,7 +239,9 @@
     0
    ]
   ],
-  "final": "A storefront that takes real payments, with live inventory for the shop owner."
+  "final": "A storefront that takes real payments, with live inventory for the shop owner.",
+  "from": "2026-10-26",
+  "to": "2026-10-31"
  },
  {
   "name": "Catalog Agent",
@@ -276,7 +284,9 @@
     0
    ]
   ],
-  "final": "Photo in, finished shop listing out, with no cloud service involved."
+  "final": "Photo in, finished shop listing out, with no cloud service involved.",
+  "from": "2026-10-24",
+  "to": "2026-10-25"
  },
  {
   "name": "TradingBots",
@@ -322,7 +332,9 @@
    ]
   ],
   "final": "A research tool that is tested before it is trusted.",
-  "brief": true
+  "brief": true,
+  "from": "2026-10-23",
+  "to": "2026-12-14"
  },
  {
   "name": "Stock",
@@ -357,7 +369,9 @@
     0
    ]
   ],
-  "final": "One platform where local shops sell online and at the till from the same live stock."
+  "final": "One platform where local shops sell online and at the till from the same live stock.",
+  "from": "2026-10-25",
+  "to": "2026-10-31"
  },
  {
   "name": "P.O.A",
@@ -416,7 +430,9 @@
     0
    ]
   ],
-  "final": "A planning assistant that reviews your week and works by voice through Jarvis."
+  "final": "A planning assistant that reviews your week and works by voice through Jarvis.",
+  "from": "2026-10-31",
+  "to": "2026-11-09"
  },
  {
   "name": "CloudNine Feelz",
@@ -478,6 +494,8 @@
    ]
   ],
   "final": "A private app that works the way I want it to.",
-  "brief": true
+  "brief": true,
+  "from": "2026-10-23",
+  "to": "2026-12-04"
  }
 ]

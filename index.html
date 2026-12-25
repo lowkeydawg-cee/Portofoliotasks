@@ -41,6 +41,14 @@ a{color:inherit}
 
 <style>
 .wrap{max-width:760px;margin:0 auto;padding:40px 16px 56px;display:flex;flex-direction:column;gap:40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.print{flex:none;width:76px;height:98px;margin-top:2px}
+.print .g{fill:var(--line)}
+.print .l{fill:var(--ink);opacity:0;transition:opacity .15s linear;transition-delay:calc(var(--i)*55ms)}
+.print.go .l{opacity:1}
+.noz{transition:transform calc(var(--n)*55ms) linear}
+.print.go .noz{transform:translateY(calc(var(--n)*-3.4px))}
+@media (max-width:420px){.print{width:60px;height:78px}}
 .head h1{font:600 clamp(2.1rem,8vw,3.1rem)/1.05 var(--display);margin:0 0 6px;letter-spacing:.01em;text-wrap:balance}
 .role{margin:0;color:var(--mute);font-size:1.05rem}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font:400 .8rem var(--mono)}
@@ -52,8 +60,13 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
 </style>
 <main class="wrap">
 <header class="head">
-  <h1>Cyusa Nerlin Michel</h1>
-  <p class="role">Software engineering student and founder, Kigali, Rwanda</p>
+  <div class="top">
+    <div>
+      <h1>Cyusa Nerlin Michel</h1>
+      <p class="role">Software engineering student and founder, Kigali, Rwanda</p>
+    </div>
+    <svg id="print" class="print" viewBox="0 0 80 104" role="img" aria-label="An object being printed layer by layer"><rect x="8" y="99" width="64" height="2.5" fill="var(--line)"/><g id="ghost"></g><g id="lit"></g><g id="noz" class="noz"><rect x="33" y="82" width="14" height="9" fill="var(--mute)"/><polygon points="37,91 43,91 40,96" fill="var(--ink)"/></g></svg>
+  </div>
   <ul class="links">
     <li><a href="https://linkedin.com/in/nerlin">linkedin.com/in/nerlin</a></li>
     <li><a href="https://github.com/lowkeydawg-cee">github.com/lowkeydawg-cee</a></li>
@@ -112,6 +125,27 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
 .repo{font:400 .8rem var(--mono)}
 .note{font:400 .78rem/1.5 var(--mono);color:var(--mute);margin:6px 0 0}
 </style>
+<style>
+.tlw{position:relative;padding-top:20px}
+.tlw .ax{position:absolute;left:104px;right:0;top:0;height:16px;font:400 .68rem var(--mono);color:var(--mute)}
+.tlw .ax span{position:absolute;transform:translateX(-50%)}
+.tlw .grid{position:absolute;left:104px;right:0;top:18px;bottom:0;pointer-events:none}
+.tlw .grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tr{position:relative;display:flex;align-items:center;height:30px;text-decoration:none;color:var(--ink)}
+.tr:hover .nm,.tr:focus-visible .nm{text-decoration:underline}
+.tr .nm{width:104px;flex:none;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.tr .lane{position:relative;flex:1;height:100%}
+.tr .seg{position:absolute;top:9px;height:12px;left:var(--l);width:0;border:1px solid var(--ink);background:var(--card);transition:width .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*90ms)}
+.tr .seg i{display:block;height:100%;width:0;background:var(--ink);transition:width .7s ease-out;transition-delay:calc(var(--i)*90ms + 650ms)}
+.tlw.in .seg{width:var(--w)}
+.tlw.in .seg i{width:var(--p)}
+</style>
+<section aria-label="Build timeline">
+  <h2>Build timeline</h2>
+  <div class="tlw" id="tl"><div class="ax" id="tl-ax"></div><div class="grid" id="tl-grid"></div><div id="tl-rows"></div></div>
+  <p class="note">Each bar runs from the first to the last commit. The dark part is how much of the project is done. Tap a row to open it.</p>
+</section>
+
 <section>
   <h2>Project tracker</h2>
   <div class="filters" role="group" aria-label="Filter projects">
@@ -166,7 +200,7 @@ h2{font:600 1.5rem/1.2 var(--display);margin:0 0 14px;padding-bottom:8px;border-
     <div><dt>Data</dt><dd>Supabase (PostgreSQL), SQLite, Pydantic</dd></div>
     <div><dt>Tools</dt><dd>Git and GitHub, GitHub Actions, Vercel, Docker, Linux (Ubuntu), pytest</dd></div>
     <div><dt>AI</dt><dd>LLM APIs, local models with Ollama, MCP tools</dd></div>
-    <div><dt>Spoken</dt><dd>Kinyarwanda, English</dd></div>
+    <div><dt>Spoken</dt><dd>Kinyarwanda, English, French (understanding), German (basic)</dd></div>
   </dl>
 </section>
 
@@ -195,7 +229,7 @@ function paint(p,el){
 }
 PROJECTS.forEach((p,pi)=>{
   const d=document.createElement("details");
-  d.className="proj"; d.dataset.kind=p.kind;
+  d.className="proj"; d.dataset.kind=p.kind; d.id="p-"+pi;
   const tag=p.kind==="private"?'<span class="tag priv">Private</span>':'<span class="tag">Open</span>';
   const repo=p.brief?'':p.repo?'<p class="repo"><a href="https://github.com/lowkeydawg-cee/'+p.repo+'">github.com/lowkeydawg-cee/'+p.repo+'</a></p>':'<p class="repo">Source code is private.</p>';
   d.innerHTML=
@@ -216,6 +250,44 @@ PROJECTS.forEach((p,pi)=>{
   root.appendChild(d);
   paint(p,d);
 });
+/* build timeline */
+(function(){
+  const day=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
+  const T0=day("2026-08-27"), T1=day("2026-12-17"), R=T1-T0;
+  const pos=s=>100*(day(s)-T0)/R;
+  const mon=[["Sep","2026-09-01"],["Oct","2026-10-01"],["Nov","2026-11-01"],["Dec","2026-12-01"]];
+  document.getElementById("tl-ax").innerHTML=mon.map(m=>"<span style=\"left:"+pos(m[1])+"%\">"+m[0]+"</span>").join("");
+  document.getElementById("tl-grid").innerHTML=mon.map(m=>"<i style=\"left:"+pos(m[1])+"%\"></i>").join("");
+  const order=PROJECTS.map((p,i)=>i).sort((a,b)=>day(PROJECTS[a].from)-day(PROJECTS[b].from));
+  document.getElementById("tl-rows").innerHTML=order.map((pi,k)=>{
+    const p=PROJECTS[pi], l=pos(p.from), w=Math.max(1.8,pos(p.to)-l);
+    return "<a class=\"tr\" href=\"#p-"+pi+"\" data-pi=\""+pi+"\" aria-label=\""+p.name+", "+p.span+", "+pctOf(p)+" percent done\"><span class=\"nm\">"+p.name+"</span><span class=\"lane\"><span class=\"seg\" style=\"--i:"+k+";--l:"+l+"%;--w:"+w+"%;--p:"+pctOf(p)+"%\"><i></i></span></span></a>";
+  }).join("");
+  document.querySelectorAll(".tr").forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();const d=document.getElementById("p-"+a.dataset.pi);
+    const f=document.querySelector(".chip[data-f=\"all\"]");if(d.hidden&&f)f.click();
+    d.open=true;d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  }));
+  const tl=document.getElementById("tl");
+  if("IntersectionObserver" in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){tl.classList.add("in");o.disconnect()}})},{threshold:.25}).observe(tl)}else tl.classList.add("in");
+})();
+/* printed object, filled to the average */
+(function(){
+  const avg=Math.round(PROJECTS.reduce((a,q)=>a+pctOf(q),0)/PROJECTS.length);
+  const N=26, lit=Math.round(N*avg/100), ns="http://www.w3.org/2000/svg";
+  const wd=i=>26+16*Math.sin(Math.PI*(i/N)*1.1+.35);
+  let g="",l="";
+  for(let i=0;i<N;i++){const w=wd(i).toFixed(1),x=(40-w/2).toFixed(1),y=(96-i*3.4).toFixed(1);
+    g+="<rect class=\"g\" x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\"2.6\"/>";
+    if(i<lit)l+="<rect class=\"l\" style=\"--i:"+i+"\" x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\"2.6\"/>";}
+  document.getElementById("ghost").innerHTML=g;document.getElementById("lit").innerHTML=l;
+  const s=document.getElementById("print");
+  s.style.setProperty("--n",lit);s.setAttribute("aria-label","An object printed "+avg+" percent of the way to its final height, one layer per step");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("go")));
+  const el=document.getElementById("t-avg");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let t0=null;const dur=lit*55+300;
+    (function f(ts){if(!t0)t0=ts;const q=Math.min(1,(ts-t0)/dur);el.textContent=Math.round(avg*q)+"%";if(q<1)requestAnimationFrame(f)})(performance.now?performance.now():0);}
+})();
 document.getElementById("t-proj").textContent=PROJECTS.length;
 document.getElementById("t-commits").textContent=PROJECTS.reduce((a,p)=>a+p.commits,0);
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
